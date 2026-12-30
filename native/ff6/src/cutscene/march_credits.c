@@ -10,7 +10,9 @@ enum { LETTERS_ROW = 0 };
  */
 static void CutsceneCreditsCentre(const u8 shift[CREDITS_LINES])
 {
-    static const u8 last_lines[CREDITS_LINES] = { 38, 54, 70, SCREEN_LINES - 1 };   /* of each line of text */
+    /* Of each line of text. The empty line above the next one's letters goes by the next: where a dot is no whole
+       number of pixels high, a row of them can show some of the line below by its own line's scroll. */
+    static const u8 last_lines[CREDITS_LINES] = { 37, 53, 69, SCREEN_LINES - 1 };
     s32 *across = picture_lines(NSHVC_LINE_SCROLL_X + LAYER_3);
     unsigned line = 0;
 
