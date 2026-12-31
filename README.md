@@ -50,6 +50,8 @@ Super Resolution 1.0 (`native/ff6/shaders/movie.shade`).
 
 ## Final Fantasy VI Remastered
 
+https://github.com/user-attachments/assets/66431121-d487-4984-a5e4-fc8c2a13eed4
+
 `native/ff6` is the whole game on
 [nativeshvc](https://github.com/jeff-strutb/nativeshvc), a native engine for
 SNES games: field, events, world map, battles, menus, cutscenes, ending and
