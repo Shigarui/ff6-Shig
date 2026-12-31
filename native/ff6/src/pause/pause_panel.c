@@ -72,7 +72,7 @@ static const Words text_really = { "Really?", "ほんとうに?" };
 static const Words text_once_more = { "Choose it again to quit", "もういちどえらぶとやめます" };
 
 /* What a setting stands at, for the line at the foot; NULL: it is no setting. */
-static const char *setting_stands(PauseItem item)
+static const char *setting_stands(PauseItem item, bool too_slow)
 {
     switch (item) {
     case ITEM_WINDOW:
@@ -80,7 +80,9 @@ static const char *setting_stands(PauseItem item)
     case ITEM_LANGUAGE:
         return VER("English", "にほんご");
     case ITEM_FILTER:
-        return settings_cathode_ray() ? VER("Cathode Ray", "ブラウンかん") : VER("Off", "オフ");
+        return settings_filter() == FILTER_OFF ? VER("Off", "オフ") :
+               settings_filter() == FILTER_CATHODE && !too_slow ? VER("Cathode", "カソード") :
+               VER("Cathode (Beam Scan)", "カソード/ビーム");
     case ITEM_MOVIES:
         switch (movie_quality()) {
         case MOVIE_OFF:
@@ -453,12 +455,24 @@ static void draw_foot(ArtScreen *screen, const PauseShows *shows)
         name = in_words(stands != NULL ? &of->label : &of->says);
     } else {
         name = in_words(&item_words[shows->chosen].says);
-        stands = setting_stands(shows->chosen);
+        stands = setting_stands(shows->chosen, shows->too_slow > 0);
     }
     art_text(screen, FOOT_X, FOOT_Y, name, stands != NULL ? LETTERS_1_BLUE : LETTERS_WHITE);
     if (stands != NULL) {
         art_text(screen, FOOT_X + (letters_in(name) + APART) * LETTER_DOTS, FOOT_Y, stands, LETTERS_WHITE);
     }
+}
+
+/* Over the rest, in the middle: Beam Scan was chosen and cannot be had here. */
+static void draw_too_slow(ArtScreen *screen)
+{
+    enum { HEIGHT = 2, FRAME = 2, ASIDE = 2, TEXT_DOWN = 12, DOWN = (SCREEN_LINES - (HEIGHT + FRAME) * LETTER_DOTS) / 2 };
+    const char *says = VER("120hz+ Display Required", "120hz+のディスプレイがひつようです");
+    int letters = letters_in(says), width = letters + ASIDE + letters % 2;
+    MenuBox box = { (u8)((SCREEN_WIDTH / LETTER_DOTS - width - FRAME) / 2), 0, (u8)width, HEIGHT };
+
+    art_window(screen, &box, DOWN);
+    art_text(screen, (SCREEN_WIDTH - letters * LETTER_DOTS) / 2, DOWN + TEXT_DOWN, says, LETTERS_WHITE);
 }
 
 static void draw_first_page(ArtScreen *screen, const PauseShows *shows)
@@ -488,6 +502,9 @@ static void draw_screen(ArtScreen *screen, const PauseShows *shows)
         Place place = item_place(shows->chosen);
 
         art_hand(screen, place.x, place.y);
+    }
+    if (shows->too_slow > 0) {
+        draw_too_slow(screen);
     }
 }
 

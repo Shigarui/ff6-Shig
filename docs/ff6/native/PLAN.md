@@ -237,14 +237,17 @@ it. It has three windows, laid out as Chrono Trigger's pause screen is (`pause_p
 | --- | --- |
 | Left | in three groups: Resume, Quick Save, Quick Load; Screen, Language, Filter, and with the movies there Cinematics (section 11); To Title (not on the title), Quit Game |
 | Right | Player, whose controls are shown, 1 or 2; the twelve actions, each with its key, or with its button on the controller that was used last; Defaults, the usual controls of that player |
-| Foot | what the item under the hand does. Of a setting how it stands: Full Screen or Windowed, English or にほんご (section 9), Cathode Ray or Off, and for Cinematics Off, Original or Restored. Of a key that its row has no room for, the whole name |
+| Foot | what the item under the hand does. Of a setting how it stands: Full Screen or Windowed, English or にほんご (section 9), Off, Cathode or Cathode (Beam Scan), and for Cinematics Off, Original or Restored. Of a key that its row has no room for, the whole name |
 
 An item is one line and at most ten letters. Choosing a setting goes on to its next value. Up and down go round a window, left and
 right go over to the other. The two that quit ask to be chosen twice. Without controls to change, on a phone or a tablet, the left
 window's list is there alone, in the middle, each item as high as a finger needs.
 
-Cathode Ray is the engine's simulated television (`nshvc_display_filter`,
-nativeshvc 6.37), over everything that is shown, the pause screen too; it is off until it is chosen. On the pause screen the arrows, Return and Escape, and a controller's d-pad, stick, bottom and right buttons always
+Cathode is the engine's simulated television (`nshvc_picture_shader_set`), over everything that is shown, the pause screen too; it is
+off until it is chosen. Beam Scan is the same filter with one setting on (`nshvc_cathode_beam_scan`, nativeshvc 6.44): it draws the
+picture from the top down as a tube's beam does. What moves is sharper with it, but some displays flicker. It needs a
+display at 120 Hz or more. On any other, choosing it brings up "120hz+ Display Required" in one of the game's windows, and after two
+and a half seconds, or a press, the filter is Cathode again. The next press goes on to Off. Once chosen, it reads Cathode on a slower display and is back when the window is. On the pause screen the arrows, Return and Escape, and a controller's d-pad, stick, bottom and right buttons always
 work, whatever the controls are; so does the mouse. A key belongs to one action of one player: given to another, the two change
 places. The battle's own pause on Start is gone.
 

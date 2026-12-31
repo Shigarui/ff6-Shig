@@ -119,8 +119,9 @@ last is 21:9:
 - **A sharp world map.** The ground under the airship is drawn at the window's
   own resolution.
 - **Full screen or a window,** changed on the pause screen.
-- **A cathode ray filter,** off until the pause screen turns it on: the picture as
-  on a television of the time, with its scanlines, slot mask and glow.
+- **Cathode, a CRT filter,** off until the pause screen turns it on: the picture as
+  on a television of the time, with its scanlines, slot mask and glow. On a display
+  at 120 Hz or more it can also scan like a real tube's beam, for sharper motion.
 
 **Play**
 
@@ -200,7 +201,7 @@ earlier versions are copied over on the first start.
 
 ### Building it from source
 
-The build expects nativeshvc's checkout, 6.41.1 or later, beside this one
+The build expects nativeshvc's checkout, 6.44 or later, beside this one
 (`../nativeshvc`) and both ROMs in `references/` ([below](#reference-roms-you-supply-not-tracked-in-git)):
 
 ```bash

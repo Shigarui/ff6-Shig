@@ -16,8 +16,13 @@ bool settings_has_window(void);         /* a computer's: it can be full screen o
 bool settings_full_screen(void);
 void settings_switch_full_screen(void);
 
-bool settings_cathode_ray(void);        /* the picture is shown as on a television's tube (nshvc_display_filter) */
-void settings_switch_filter(void);
+/* What the picture is seen through: the engine's Cathode, a television with a tube, and with its beam scan or without. The
+   beam makes what moves sharper, and flickers on some displays, so only the player turns it on. It needs a display of 120 Hz or
+   more: chosen on another it is not taken, and one that was chosen before stands as Cathode there, and is back with the display.
+   The files have these numbers, 0 and 1 from before there was the third. */
+typedef enum Filter { FILTER_OFF, FILTER_CATHODE, FILTER_BEAM_SCAN, FILTERS } Filter;
+Filter settings_filter(void);           /* off until the player chooses another */
+bool settings_switch_filter(void);      /* to the next; false: that was Beam Scan, the display is too slow, and it is Cathode */
 
 bool settings_japanese(void);           /* the language asked for: the game follows when it can (system/language.h) */
 void settings_switch_language(void);

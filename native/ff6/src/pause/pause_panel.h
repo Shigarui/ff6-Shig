@@ -50,6 +50,7 @@ typedef struct PauseShows {
     PauseItem chosen;
     bool asks_for_key;                  /* the chosen row waits for its new key or button */
     PauseItem asks_again;               /* ITEM_TITLE or ITEM_QUIT was chosen once, and does it when chosen again */
+    u8 too_slow;                        /* updates that Beam Scan still stands there, with a window that says what it needs */
 } PauseShows;
 
 bool panel_offers(PausePage page, PauseItem item);
